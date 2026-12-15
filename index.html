@@ -622,7 +622,7 @@ function render() {
   if (searching || state.cat !== "all") {
     const title = searching ? `“${state.q.trim()}” 검색 결과` : catOf(state.cat).name;
     const ico = searching ? "🔍" : catOf(state.cat).ico;
-    const rest = filtered.filter(s => !favs.has(s.i));
+    const rest = filtered;
     if (!rest.length && !favList.length) {
       html += `<div class="empty"><span class="em">🍃</span>
         <b>조건에 맞는 사이트가 없어요</b>
@@ -633,7 +633,7 @@ function render() {
     }
   } else {
     for (const c of CATS) {
-      const list = filtered.filter(s => s.c === c.id && !favs.has(s.i));
+      const list = filtered.filter(s => s.c === c.id);
       if (!list.length) continue;
       html += `<section>${sectionHead(c.ico, c.name, list.length)}
         <div class="grid">${list.map(s => cardHTML(s, n++)).join("")}</div></section>`;
