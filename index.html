@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>수수빈빈쌤의 웹앱 아카이브</title>
+<meta name="description" content="초등교사 김수빈(수수빈빈쌤)이 만든 수업·학급·연수용 웹앱 24개를 한눈에 모아 둔 아카이브." />
+<meta name="theme-color" content="#F7FCFE" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌷</text></svg>" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root{
+    --cream:#FFFDF9;
+    --milk:#F8FAFC;
+    --sky-050:#F4FBFE;
+    --sky-100:#EAF6FD;
+    --sky-200:#D6ECF9;
+    --sky-400:#7FCDEE;
+    --sky-500:#46B6E4;
+    --sky-600:#2FA3D4;
+    --ink:#1C2A35;
+    --ink-2:#51626F;
+    --ink-3:#8C9BA7;
+    --line:rgba(28,42,53,.075);
+    --line-2:rgba(28,42,53,.12);
+    --shadow-s:0 1px 2px rgba(23,58,84,.04), 0 4px 14px rgba(23,58,84,.045);
+    --shadow-m:0 2px 6px rgba(23,58,84,.05), 0 14px 34px rgba(23,58,84,.09);
+    --shadow-l:0 4px 10px rgba(23,58,84,.06), 0 24px 60px rgba(23,58,84,.13);
+    --r-lg:26px;
+    --r-md:22px;
+    --r-sm:16px;
+    --sidebar:250px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Malgun Gothic",sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0; z-index:-2;
+    background:
+      radial-gradient(1100px 620px at 82% -8%, #DBF1FB 0%, rgba(219,241,251,0) 62%),
+      radial-gradient(820px 520px at 6% 4%, #FFF6E4 0%, rgba(255,246,228,0) 60%),
+      radial-gradient(700px 500px at 50% 108%, #EFF8F4 0%, rgba(239,248,244,0) 65%),
+      linear-gradient(178deg,#F7FCFE 0%, #F6FBFD 42%, #FFFDF9 100%);
+  }
+  ::selection{background:#CDEBFA;color:#123}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+  :focus-visible{outline:2.5px solid var(--sky-500);outline-offset:3px;border-radius:12px}
+
+  /* ── top bar ───────────────────────────────────────────── */
+  .topbar{
+    position:sticky; top:0; z-index:40;
+    backdrop-filter:saturate(180%) blur(18px);
+    -webkit-backdrop-filter:saturate(180%) blur(18px);
+    background:rgba(255,253,249,.78);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{
+    max-width:1440px; margin:0 auto; padding:14px 26px;
+    display:flex; align-items:center; gap:14px;
+  }
+  .brand{display:flex; align-items:center; gap:11px; min-width:0}
+  .brand-mark{
+    width:40px; height:40px; flex:0 0 40px;
+    display:grid; place-items:center; font-size:19px;
+    background:linear-gradient(160deg,#FFFFFF, #EAF7FE);
+    border:1px solid var(--line-2); border-radius:14px;
+    box-shadow:0 2px 8px rgba(40,120,160,.09);
+  }
+  .brand-txt{display:flex; flex-direction:column; line-height:1.15; min-width:0}
+  .brand-name{font-weight:800; font-size:15.5px; letter-spacing:-.02em}
+  .brand-sub{font-size:11.5px; color:var(--ink-3); font-weight:500; margin-top:2px}
+  .topbar-right{margin-left:auto; display:flex; align-items:center; gap:8px}
+  .count-pill{
+    display:inline-flex; align-items:center; gap:7px;
+    padding:8px 14px 8px 12px; border-radius:999px;
+    background:rgba(255,255,255,.9);
+    border:1px solid var(--line-2);
+    font-size:12.5px; font-weight:700; color:var(--ink-2);
+    box-shadow:var(--shadow-s);
+    white-space:nowrap;
+  }
+  .count-pill b{color:var(--sky-600); font-weight:800; font-variant-numeric:tabular-nums}
+  .dot{width:6px; height:6px; border-radius:50%; background:var(--sky-400); flex:0 0 6px}
+  .ghost-link{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:8px 13px; border-radius:999px; font-size:12.5px; font-weight:700;
+    color:var(--ink-2); border:1px solid transparent; transition:.18s;
+  }
+  .ghost-link:hover{background:rgba(255,255,255,.95); border-color:var(--line-2); color:var(--ink)}
+
+  /* ── layout ────────────────────────────────────────────── */
+  .shell{
+    max-width:1440px; margin:0 auto; padding:22px 26px 56px;
+    display:grid; grid-template-columns:var(--sidebar) minmax(0,1fr); gap:26px;
+    align-items:start;
+  }
+  /* ── sidebar ───────────────────────────────────────────── */
+  .sidebar{position:sticky; top:86px; display:flex; flex-direction:column; gap:16px}
+  .side-card{
+    background:rgba(255,255,255,.72);
+    backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+    border:1px solid var(--line); border-radius:var(--r-lg);
+    box-shadow:var(--shadow-s); padding:14px;
+  }
+  .side-label{
+    font-size:10.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-3); padding:6px 10px 10px;
+  }
+  .navlist{display:flex; flex-direction:column; gap:3px}
+  .nav-item{
+    display:flex; align-items:center; gap:10px; width:100%;
+    padding:10px 12px; border-radius:14px; text-align:left;
+    font-size:13.5px; font-weight:600; color:var(--ink-2);
+    transition:background .16s, color .16s, transform .16s;
+  }
+  .nav-item .ico{font-size:15px; width:20px; text-align:center; flex:0 0 20px; filter:saturate(.9)}
+  .nav-item .nm{flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .nav-item .n{
+    font-size:11px; font-weight:800; color:var(--ink-3);
+    font-variant-numeric:tabular-nums;
+    padding:2px 8px; border-radius:999px; background:rgba(28,42,53,.045);
+    transition:.16s;
+  }
+  .nav-item:hover{background:rgba(255,255,255,.9); color:var(--ink)}
+  .nav-item[aria-current="true"]{
+    background:linear-gradient(180deg,#FFFFFF,#F2FAFE);
+    color:var(--ink); font-weight:800;
+    box-shadow:0 1px 2px rgba(23,58,84,.05), 0 6px 18px rgba(70,182,228,.14);
+    border:1px solid rgba(70,182,228,.22);
+    padding:9px 11px;
+  }
+  .nav-item[aria-current="true"] .n{background:#E4F5FD; color:var(--sky-600)}
+  .side-note{
+    font-size:11.5px; line-height:1.65; color:var(--ink-3);
+    padding:2px 12px 6px; font-weight:500;
+  }
+  .side-note b{color:var(--ink-2); font-weight:700}
+
+  /* ── main ──────────────────────────────────────────────── */
+  .main{min-width:0; display:flex; flex-direction:column; gap:22px}
+
+  .hero{
+    position:relative; overflow:hidden;
+    border-radius:var(--r-lg);
+    padding:34px 34px 30px;
+    background:
+      radial-gradient(120% 140% at 88% -30%, #FFFFFF 0%, rgba(255,255,255,0) 55%),
+      linear-gradient(135deg,#EDF8FE 0%, #F3FAFD 48%, #FFFBF2 100%);
+    border:1px solid rgba(255,255,255,.9);
+    box-shadow:var(--shadow-m), inset 0 1px 0 rgba(255,255,255,.9);
+  }
+  .hero::after{
+    content:""; position:absolute; right:-150px; top:-170px; width:520px; height:520px;
+    border-radius:50%;
+    background:repeating-radial-gradient(circle at center,
+      rgba(70,182,228,.09) 0 1px, rgba(70,182,228,0) 1px 26px);
+    pointer-events:none;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:10.5px; font-weight:800; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--sky-600); margin-bottom:14px;
+  }
+  .eyebrow .dot{background:var(--sky-500); box-shadow:0 0 0 4px rgba(70,182,228,.14)}
+  .hero h1{
+    margin:0; font-size:clamp(25px,3.1vw,37px); line-height:1.24;
+    font-weight:800; letter-spacing:-.035em; color:var(--ink);
+  }
+  .hero h1 em{font-style:normal; color:var(--sky-600)}
+  .hero p{
+    margin:12px 0 0; font-size:14px; line-height:1.7; color:var(--ink-2);
+    font-weight:500; max-width:56ch;
+  }
+  .searchwrap{position:relative; margin-top:22px; max-width:600px}
+  .searchwrap .mag{
+    position:absolute; left:18px; top:50%; transform:translateY(-50%);
+    width:19px; height:19px; opacity:.5; pointer-events:none;
+  }
+  #q{
+    width:100%; height:54px; padding:0 108px 0 48px;
+    font:inherit; font-size:14.5px; font-weight:600; color:var(--ink);
+    background:rgba(255,255,255,.94);
+    border:1px solid rgba(255,255,255,1);
+    box-shadow:0 2px 10px rgba(40,120,160,.10), 0 0 0 1px rgba(28,42,53,.05);
+    border-radius:999px; outline:none;
+    transition:box-shadow .2s, background .2s;
+  }
+  #q::placeholder{color:var(--ink-3); font-weight:500}
+  #q:focus{background:#fff; box-shadow:0 6px 22px rgba(70,182,228,.22), 0 0 0 1.5px rgba(70,182,228,.45)}
+  .keycap{
+    position:absolute; right:54px; top:50%; transform:translateY(-50%);
+    font-size:11px; font-weight:700; color:var(--ink-3);
+    border:1px solid var(--line-2); border-bottom-width:2px;
+    border-radius:7px; padding:2px 7px; background:#fff; pointer-events:none;
+  }
+  .clearq{
+    position:absolute; right:14px; top:50%; transform:translateY(-50%);
+    width:30px; height:30px; border-radius:50%; display:none; place-items:center;
+    color:var(--ink-3); font-size:15px; line-height:1;
+  }
+  .clearq:hover{background:var(--sky-100); color:var(--ink)}
+  .clearq.show{display:grid}
+  body.has-q .keycap{display:none}
+
+  /* mobile chips */
+  .chipbar{display:none; gap:8px; overflow-x:auto; padding:2px 2px 6px; scrollbar-width:none}
+  .chipbar::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto; display:inline-flex; align-items:center; gap:7px;
+    padding:9px 14px; border-radius:999px; white-space:nowrap;
+    font-size:13px; font-weight:700; color:var(--ink-2);
+    background:rgba(255,255,255,.85); border:1px solid var(--line);
+    box-shadow:var(--shadow-s);
+  }
+  .chip .n{font-size:10.5px; font-weight:800; color:var(--ink-3); font-variant-numeric:tabular-nums}
+  .chip[aria-current="true"]{
+    background:linear-gradient(180deg,#fff,#EFF9FE); color:var(--ink);
+    border-color:rgba(70,182,228,.34); box-shadow:0 6px 16px rgba(70,182,228,.16);
+  }
+  .chip[aria-current="true"] .n{color:var(--sky-600)}
+
+  /* section head */
+  .sec-head{display:flex; align-items:center; gap:11px; margin:4px 2px 14px}
+  .sec-ico{
+    width:34px; height:34px; border-radius:12px; display:grid; place-items:center;
+    font-size:16px; background:#fff; border:1px solid var(--line);
+    box-shadow:var(--shadow-s); flex:0 0 34px;
+  }
+  .sec-head h2{margin:0; font-size:15.5px; font-weight:800; letter-spacing:-.02em}
+  .sec-head .cnt{
+    font-size:11.5px; font-weight:800; color:var(--ink-3);
+    background:rgba(28,42,53,.05); padding:3px 9px; border-radius:999px;
+    font-variant-numeric:tabular-nums;
+  }
+  .sec-head .line{flex:1 1 auto; height:1px; background:linear-gradient(90deg,var(--line-2),rgba(28,42,53,0))}
+  .sec-head .fav-label{color:#B5871F}
+
+  /* grid */
+  .grid{
+    display:grid; gap:16px;
+    grid-template-columns:repeat(auto-fill,minmax(268px,1fr));
+  }
+  .card{
+    position:relative; display:flex; flex-direction:column;
+    background:rgba(255,255,255,.92);
+    border:1px solid var(--line);
+    border-radius:var(--r-md);
+    box-shadow:var(--shadow-s);
+    padding:11px 11px 14px;
+    transition:transform .22s cubic-bezier(.2,.7,.3,1), box-shadow .22s, border-color .22s;
+    animation:rise .5s cubic-bezier(.2,.7,.3,1) both;
+  }
+  .card:hover{transform:translateY(-4px); box-shadow:var(--shadow-l); border-color:rgba(70,182,228,.34)}
+  @keyframes rise{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    .card{animation:none}
+    .card,.card:hover{transition:none; transform:none}
+  }
+  .thumb{
+    position:relative; display:block; overflow:hidden;
+    aspect-ratio:16/10; border-radius:calc(var(--r-md) - 8px);
+    background:linear-gradient(140deg,#F1F8FC,#FBFDFE);
+    border:1px solid rgba(28,42,53,.05);
+  }
+  .thumb img{
+    width:100%; height:100%; object-fit:cover; object-position:top center;
+    display:block; transition:transform .5s cubic-bezier(.2,.7,.3,1);
+    background:#F4FAFD;
+  }
+  .card:hover .thumb img{transform:scale(1.035)}
+  .no-badge{
+    position:absolute; left:9px; top:9px;
+    font-size:10.5px; font-weight:800; letter-spacing:.02em;
+    font-variant-numeric:tabular-nums;
+    color:#2C3E4B; background:rgba(255,255,255,.86);
+    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.8);
+    border-radius:999px; padding:3px 8px;
+    box-shadow:0 1px 4px rgba(20,50,70,.12);
+  }
+  .fav-btn{
+    position:absolute; right:9px; top:9px;
+    width:31px; height:31px; border-radius:50%;
+    display:grid; place-items:center; font-size:14px; line-height:1;
+    color:#8A98A4;
+    background:rgba(255,255,255,.88);
+    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.85);
+    box-shadow:0 1px 5px rgba(20,50,70,.14);
+    transition:transform .18s, color .18s, background .18s;
+  }
+  .fav-btn:hover{transform:scale(1.1); color:#E0A32A}
+  .fav-btn[aria-pressed="true"]{color:#E9A81C; background:rgba(255,248,228,.96); border-color:rgba(233,168,28,.32)}
+  .card-body{padding:12px 4px 0; display:flex; flex-direction:column; flex:1 1 auto; gap:7px}
+  .card-title{
+    font-size:15px; font-weight:800; letter-spacing:-.025em; line-height:1.36;
+    margin:0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  .card-desc{
+    font-size:12.5px; line-height:1.62; color:var(--ink-2); font-weight:500; margin:0;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+    min-height:calc(12.5px * 1.62 * 2);
+  }
+  .meta{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:2px}
+  .cat-pill{
+    display:inline-flex; align-items:center; gap:5px;
+    font-size:10.5px; font-weight:800; letter-spacing:-.01em;
+    padding:4px 9px 4px 7px; border-radius:999px;
+    border:1px solid transparent; white-space:nowrap;
+  }
+  .cat-pill i{width:5px; height:5px; border-radius:50%; background:currentColor; opacity:.85}
+  .when{font-size:11px; font-weight:700; color:var(--ink-3); font-variant-numeric:tabular-nums}
+  .tags{display:flex; gap:4px; flex-wrap:wrap; margin-left:auto}
+  .tag{font-size:10.5px; font-weight:600; color:var(--ink-3)}
+  .tag::before{content:"#"; opacity:.55; margin-right:1px}
+  .card-foot{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    margin-top:auto; padding:11px 4px 0;
+    border-top:1px solid var(--line);
+  }
+  .open{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:12.5px; font-weight:800; color:var(--sky-600);
+    padding:6px 11px 6px 12px; border-radius:999px;
+    transition:background .18s, transform .18s;
+  }
+  .open .arw{transition:transform .18s}
+  .card:hover .open{background:var(--sky-100)}
+  .card:hover .open .arw{transform:translate(2px,-2px)}
+  .open:focus-visible{outline-offset:2px}
+
+  /* empty */
+  .empty{
+    grid-column:1/-1; text-align:center; padding:64px 24px;
+    background:rgba(255,255,255,.6); border:1px dashed var(--line-2);
+    border-radius:var(--r-md); color:var(--ink-3);
+  }
+  .empty .em{font-size:30px; display:block; margin-bottom:12px; opacity:.75}
+  .empty b{display:block; color:var(--ink-2); font-size:14.5px; margin-bottom:6px}
+  .empty span{font-size:12.5px; line-height:1.7}
+
+  /* footer */
+  .foot{
+    margin-top:37px; padding:24px 4px 0; border-top:1px solid var(--line);
+    display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px;
+    font-size:11.5px; color:var(--ink-3); font-weight:500; line-height:1.7;
+  }
+  .foot b{color:var(--ink-2); font-weight:700}
+  .foot .sep{opacity:.4}
+  .foot a{font-weight:700; color:var(--ink-2); border-bottom:1px solid var(--line-2); padding-bottom:1px}
+  .foot a:hover{color:var(--sky-600); border-color:var(--sky-400)}
+
+  /* toast for favorites */
+  .toast{
+    position:fixed; left:50%; bottom:26px; transform:translate(-50%,20px);
+    background:rgba(28,42,53,.92); color:#fff; font-size:12.5px; font-weight:700;
+    padding:11px 18px; border-radius:999px; box-shadow:0 10px 30px rgba(20,40,60,.25);
+    opacity:0; pointer-events:none; transition:.28s cubic-bezier(.2,.7,.3,1); z-index:60;
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+
+  /* ── responsive ────────────────────────────────────────── */
+  @media (max-width:1080px){
+    .shell{grid-template-columns:1fr; padding:18px 18px 48px; gap:18px}
+    .sidebar{display:none}
+    .chipbar{display:flex; position:sticky; top:69px; z-index:30;
+      background:linear-gradient(180deg, rgba(247,252,254,.96) 65%, rgba(247,252,254,0));
+      padding:8px 2px 12px; margin:-4px -2px 0;}
+    .hero{padding:26px 22px 24px; border-radius:var(--r-md)}
+    .topbar-in{padding:12px 18px}
+    .brand-sub{display:none}
+  }
+  @media (max-width:620px){
+    .grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:12px}
+    .card{padding:8px 8px 11px; border-radius:18px}
+    .thumb{border-radius:12px}
+    .card-title{font-size:13.5px}
+    .card-desc{font-size:11.5px; -webkit-line-clamp:2; min-height:calc(11.5px*1.62*2)}
+    .tags{display:none}
+    .fav-btn{width:28px; height:28px; font-size:13px}
+    .no-badge{font-size:9.5px; padding:2px 7px}
+    .open{font-size:11.5px; padding:5px 8px}
+    .hero h1{font-size:23px}
+    .hero p{font-size:12.8px}
+    #q{height:48px; font-size:13.5px; padding:0 44px 0 42px}
+    .keycap{display:none}
+    .clearq{display:none}
+    .clearq.show{display:grid}
+    .count-pill{font-size:11.5px; padding:7px 11px}
+    .ghost-link{display:none}
+    .sec-head h2{font-size:14px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true">🌷</span>
+      <span class="brand-txt">
+        <span class="brand-name">수수빈빈쌤의 웹앱 아카이브</span>
+        <span class="brand-sub">김수빈 · 목포청호초등학교</span>
+      </span>
+    </a>
+    <div class="topbar-right">
+      <span class="count-pill"><span class="dot"></span>모은 사이트 <b id="totalCount">24</b></span>
+      <a class="ghost-link" href="https://github.com/dowie0348" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" aria-label="카테고리">
+    <div class="side-card">
+      <div class="side-label">카테고리</div>
+      <nav class="navlist" id="navlist"></nav>
+    </div>
+    <div class="side-card side-note">
+      <b>썸네일</b>은 각 사이트의 첫 화면을 그대로 캡처했어요. 카드의 <b>★</b>를 누르면 즐겨찾기로 맨 위에 고정됩니다.
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="hero">
+      <div class="eyebrow"><span class="dot"></span>Website archive · 24</div>
+      <h1>수업에 필요한 건,<br /><em>여기 다 모아 두었어요.</em></h1>
+      <p>3학년 교실에서 쓰는 수업 도구부터 학급 놀이, 연수 자료까지 — 직접 만든 웹앱을 한곳에 정리한 아카이브입니다.</p>
+      <div class="searchwrap">
+        <svg class="mag" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="#51626F" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="#51626F" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="사이트 이름이나 태그로 찾아보기 (예: 분수, 학급, AI)" autocomplete="off" aria-label="사이트 검색" />
+        <span class="keycap">/</span>
+        <button class="clearq" id="clearq" aria-label="검색어 지우기">✕</button>
+      </div>
+    </section>
+
+    <div class="chipbar" id="chipbar" role="tablist" aria-label="카테고리"></div>
+
+    <div id="results"></div>
+
+    <footer class="foot">
+      <span><b>김수빈</b> · 목포청호초등학교 3학년</span>
+      <span class="sep">·</span>
+      <span>총 <b id="footCount">24</b>개 사이트</span>
+      <span class="sep">·</span>
+      <a href="https://github.com/dowie0348" target="_blank" rel="noopener">github.com/dowie0348 ↗</a>
+      <span class="sep">·</span>
+      <span>썸네일은 각 사이트 첫 화면 캡처</span>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const CATS = [
+  {id:"class",   name:"수업·교과",     ico:"📚", color:"#2C9BCB", bg:"#E9F6FD"},
+  {id:"care",    name:"학급경영·놀이", ico:"🎈", color:"#B8862A", bg:"#FFF5DC"},
+  {id:"training",name:"연수·AI도구",   ico:"✨", color:"#1C9484", bg:"#E5F7F2"},
+  {id:"survey",  name:"설문·검사",     ico:"📝", color:"#CB6884", bg:"#FFEDF2"},
+  {id:"work",    name:"업무·도구",     ico:"🧰", color:"#7166CE", bg:"#EFECFC"}
+];
+
+const SITES = [
+  {t:"인사이드 아웃 더빙 스튜디오", d:"영상을 보며 감정에 맞는 목소리로 더빙을 녹음하는 3학년 국어 스튜디오.",
+   u:"https://dowie0348.github.io/insideout-dubbing/", c:"class", w:"2026.12", g:["국어","3학년","더빙","녹음"], i:"insideout-dubbing"},
+  {t:"자연스럽게 읽기 연습 · 「나무」", d:"웨일북 카메라·마이크로 소리 내어 읽고 스스로 점검하는 3학년 읽기 연습.",
+   u:"https://dowie0348.github.io/reading-test/", c:"class", w:"2026.12", g:["국어","읽기","웨일북","녹화"], i:"reading-test"},
+  {t:"보물 문장 탐험대", d:"책을 읽다 만난 문장을 마음·표현·생각 렌즈로 나눠 담는 학생용 문장 수집함.",
+   u:"https://dowie0348.github.io/collect-sentence-student-/", c:"class", w:"2026.11", g:["국어","문장수집","독서"], i:"collect-sentence-student"},
+  {t:"보물 문장 탐험대 · 교사 관리자", d:"학생이 모은 문장을 학년·반·번호별로 조회하고 CSV로 내려받는 교사용 화면.",
+   u:"https://dowie0348.github.io/collect-sentence-teacher-/", c:"class", w:"2026.09", g:["국어","문장수집","관리"], i:"collect-sentence-teacher"},
+  {t:"리코더 급수 도전", d:"급수 곡을 골라 연주하며 리코더 급수에 차근차근 도전하는 음악 활동판.",
+   u:"https://dowie0348.github.io/recorder_3grade/", c:"class", w:"2026.11", g:["음악","리코더","급수"], i:"recorder-3grade"},
+  {t:"뿜뿜 방귀병 테스트", d:"틀린 높임 표현을 바르게 고쳐 방귀병에서 탈출하는 3학년 국어 4단원 퀴즈.",
+   u:"https://dowie0348.github.io/fart-test/", c:"class", w:"2026.11", g:["국어","높임말","퀴즈"], i:"fart-test"},
+  {t:"자전거 척척박사", d:"일부러 틀린 답을 하는 챗봇과 대화하며 출처를 확인하는 3학년 국어 활동.",
+   u:"https://dowie0348.github.io/bicycle_question/", c:"class", w:"2026.10", g:["국어","매체","챗봇"], i:"bicycle-question"},
+  {t:"손끝으로 읽는 약속, 한글 점자", d:"출처를 확인하고 내 이름을 한글 점자로 바꿔 보는 3학년 국어 활동.",
+   u:"https://dowie0348.github.io/k-braille/", c:"class", w:"2026.10", g:["국어","점자","출처확인"], i:"k-braille"},
+  {t:"분수 놀이터", d:"피자·막대과자·수직선으로 분수를 살펴보고 두 분수의 크기를 비교하는 수학 놀이터.",
+   u:"https://dowie0348.github.io/fractionworld/", c:"class", w:"2026.07", g:["수학","분수","놀이"], i:"fractionworld"},
+  {t:"김치, 치즈, 카프카! 세계 여행", d:"책을 읽고 암호를 찾아 여권 도장을 모으는 '동네 세계여행' 독서 활동.",
+   u:"https://dowie0348.github.io/korean_travel/", c:"class", w:"2026.04", g:["독서","여권","스탬프"], i:"korean-travel"},
+  {t:"Interview Notes", d:"짧은 인터뷰를 받아쓰고, 해석하고, 내 말로 다시 쓰는 3단계 영어 듣기 노트.",
+   u:"https://dowie0348.github.io/english-study/", c:"class", w:"2026.10", g:["영어","듣기","딕테이션"], i:"english-study"},
+  {t:"어린이 국어사전", d:"모르는 낱말을 검색하면 쉬운 말로 풀어 주는 어린이용 국어사전.",
+   u:"https://dowie0348.github.io/-/", c:"class", w:"2026.04", g:["국어","낱말","사전"], i:"korean-dict"},
+
+  {t:"우리 반 힐링수다날", d:"따뜻한 마음과 생각을 나누고 이달의 힐름보·힐링왕·생각왕을 뽑는 학급 활동.",
+   u:"https://dowie0348.github.io/healing-suda/", c:"care", w:"2026.11", g:["학급경영","대화","관계"], i:"healing-suda"},
+  {t:"3학년 마니또 비밀 수호대", d:"마니또 활동 진행 상황과 비밀 수호 미션을 한눈에 보는 대시보드.",
+   u:"https://dowie0348.github.io/secret_10000004/", c:"care", w:"2026.11", g:["마니또","학급행사"], i:"manitto"},
+  {t:"우리 반 크리스마스 1일 사진사", d:"크리스마스에 1일 사진사가 되어 우리 반 친구들을 찍는 이벤트 화면.",
+   u:"https://dowie0348.github.io/christmas-photographer-daily/", c:"care", w:"2026.12", g:["크리스마스","행사","사진"], i:"christmas-photographer-daily"},
+  {t:"26청호31 안내장 체크", d:"안내장별 제출 현황을 학생 이름으로 눌러 확인하는 우리 반 제출물 체크리스트.",
+   u:"https://thriving-pothos-9e6bab.netlify.app/", c:"care", w:"Netlify", g:["안내장","제출확인","학급"], i:"announce-check"},
+
+  {t:"AI 도구로 편안한 학기말 맞이하기", d:"학기말 업무를 AI 도구로 가볍게 정리하는 동아리 연수 슬라이드.",
+   u:"https://dowie0348.github.io/ai-tools-mycl/", c:"training", w:"2026.12", g:["연수","AI도구","동아리"], i:"ai-tools-mycl"},
+  {t:"Google AI 교육자 연수 허브", d:"Google AI 교육자 시리즈 3·8차시 실습과 디지털 배지 취득을 한 페이지에서.",
+   u:"https://dowie0348.github.io/ges-3-8-hub_1130/", c:"training", w:"2026.11", g:["연수","Google","배지"], i:"ges-3-8-hub"},
+  {t:"IB PYP 교사 지원 스마트 툴킷", d:"핵심개념 질문·수준별 학습지·평가 루브릭을 만들어 주는 IB PYP 수업 툴킷.",
+   u:"https://dowie0348.github.io/ib-pyp/", c:"training", w:"2026.11", g:["IB","PYP","평가","AI"], i:"ib-pyp"},
+  {t:"2026 SW·AI 체험 주간", d:"SW·AI 체험 주간에 학년별 수업 자료와 보드게임 안내를 모은 교사용 허브.",
+   u:"https://dowie0348.github.io/swai-edu-26chengho/", c:"training", w:"2026.10", g:["SW·AI","학년자료","행사"], i:"swai-week"},
+
+  {t:"2027학년도 학부모 설문", d:"2027학년도 교육계획 수립을 위한 학부모 설문과 응답을 모으는 관리자 대시보드.",
+   u:"https://dowie0348.github.io/cheongho_survey/", c:"survey", w:"2026.11", g:["설문","학부모","교육계획"], i:"cheongho-survey"},
+  {t:"KRQ-53 회복탄력성 검사", d:"53문항으로 자기조절·대인관계·긍정성을 살펴보는 회복탄력성 자가 검사.",
+   u:"https://ornate-trifle-f0cc1f.netlify.app/", c:"survey", w:"Netlify", g:["검사","회복탄력성","마음"], i:"resilience"},
+
+  {t:"개인정보 가리미", d:"사진 속 얼굴·이름·연락처를 브라우저 안에서만 가려 주는 개인정보 가리기 도구.",
+   u:"https://dowie0348.github.io/privacy/", c:"work", w:"2026.11", g:["개인정보","사진","업무"], i:"privacy"},
+  {t:"교내 정보자원 현황 조사", d:"PC·모니터의 RFID 태그를 사진으로 모아 교내 정보자원 현황을 정리하는 조사 도구.",
+   u:"https://dowie0348.github.io/campus-it-survey/", c:"work", w:"2026.08", g:["업무","RFID","자산조사"], i:"campus-it-survey"}
+];
+
+/* ── helpers ─────────────────────────────────────────────── */
+const $ = (s, r = document) => r.querySelector(s);
+const catOf = id => CATS.find(c => c.id === id);
+const FAV_KEY = "soobin-archive:favs:v1";
+let favs = new Set();
+try { favs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]")); } catch (e) { favs = new Set(); }
+
+let state = { cat: "all", q: "" };
+
+/* number sites: by category order, then within list order */
+const order = CATS.map(c => c.id);
+SITES.forEach((s, idx) => { s._i = idx; });
+const numbered = SITES.slice().sort((a, b) => {
+  const d = order.indexOf(a.c) - order.indexOf(b.c);
+  return d !== 0 ? d : a._i - b._i;
+});
+numbered.forEach((s, i) => { s.no = i + 1; });
+
+function saveFavs() {
+  try { localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); } catch (e) {}
+}
+
+function toast(msg) {
+  const el = $("#toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove("show"), 1700);
+}
+
+function pill(catId) {
+  const c = catOf(catId);
+  return `<span class="cat-pill" style="color:${c.color};background:${c.bg};border-color:${c.color}22">
+    <i></i>${c.name}</span>`;
+}
+
+function cardHTML(s, delay) {
+  const fav = favs.has(s.i);
+  return `
+  <article class="card" style="animation-delay:${Math.min(delay * 26, 340)}ms">
+    <a class="thumb" href="${s.u}" target="_blank" rel="noopener" aria-label="${s.t} 열기">
+      <img src="assets/thumbs/${s.i}.webp" alt="${s.t} 첫 화면" loading="lazy" decoding="async"
+           onerror="this.style.display='none'">
+      <span class="no-badge">No.${String(s.no).padStart(2, "0")}</span>
+    </a>
+    <button class="fav-btn" data-fav="${s.i}" aria-pressed="${fav}"
+            aria-label="즐겨찾기 ${fav ? "해제" : "추가"}: ${s.t}" title="즐겨찾기">${fav ? "★" : "☆"}</button>
+    <div class="card-body">
+      <h3 class="card-title"><a href="${s.u}" target="_blank" rel="noopener">${s.t}</a></h3>
+      <p class="card-desc">${s.d}</p>
+      <div class="meta">
+        ${pill(s.c)}
+        <span class="when">${s.w}</span>
+        <span class="tags">${s.g.map(g => `<span class="tag">${g}</span>`).join("")}</span>
+      </div>
+    </div>
+    <div class="card-foot">
+      <a class="open" href="${s.u}" target="_blank" rel="noopener">바로 열기 <span class="arw" aria-hidden="true">↗</span></a>
+    </div>
+  </article>`;
+}
+
+function matches(s) {
+  const q = state.q.trim().toLowerCase();
+  if (!q) return true;
+  const hay = [s.t, s.d, s.g.join(" "), catOf(s.c).name].join(" ").toLowerCase();
+  return q.split(/\s+/).every(w => hay.includes(w));
+}
+
+function sectionHead(ico, title, cnt, extra) {
+  return `<div class="sec-head">
+    <span class="sec-ico" aria-hidden="true">${ico}</span>
+    <h2${extra ? ' class="fav-label"' : ""}>${title}</h2>
+    <span class="cnt">${cnt}</span>
+    <span class="line"></span>
+  </div>`;
+}
+
+function render() {
+  const wrap = $("#results");
+  const filtered = numbered.filter(s => (state.cat === "all" || s.c === state.cat) && matches(s));
+  const searching = state.q.trim() !== "";
+  let html = "";
+  let n = 0;
+
+  /* favorites */
+  const favList = filtered.filter(s => favs.has(s.i));
+  if (favList.length) {
+    html += `<section>${sectionHead("⭐", "즐겨찾기", favList.length, true)}
+      <div class="grid">${favList.map(s => cardHTML(s, n++)).join("")}</div></section>`;
+  }
+
+  if (searching || state.cat !== "all") {
+    const title = searching ? `“${state.q.trim()}” 검색 결과` : catOf(state.cat).name;
+    const ico = searching ? "🔍" : catOf(state.cat).ico;
+    const rest = filtered.filter(s => !favs.has(s.i));
+    if (!rest.length && !favList.length) {
+      html += `<div class="empty"><span class="em">🍃</span>
+        <b>조건에 맞는 사이트가 없어요</b>
+        <span>다른 낱말로 찾아보거나 왼쪽에서 ‘전체’를 눌러 보세요.</span></div>`;
+    } else {
+      html += `<section>${sectionHead(ico, title, rest.length)}
+        <div class="grid">${rest.map(s => cardHTML(s, n++)).join("")}</div></section>`;
+    }
+  } else {
+    for (const c of CATS) {
+      const list = filtered.filter(s => s.c === c.id && !favs.has(s.i));
+      if (!list.length) continue;
+      html += `<section>${sectionHead(c.ico, c.name, list.length)}
+        <div class="grid">${list.map(s => cardHTML(s, n++)).join("")}</div></section>`;
+    }
+  }
+  wrap.innerHTML = html;
+
+  /* nav counts */
+  const counts = { all: SITES.length };
+  CATS.forEach(c => counts[c.id] = SITES.filter(s => s.c === c.id).length);
+  $("#navlist").innerHTML = [["all", "전체 보기", "🗂"], ...CATS.map(c => [c.id, c.name, c.ico])]
+    .map(([id, name, ico]) => `<button class="nav-item" data-cat="${id}" aria-current="${state.cat === id}">
+        <span class="ico" aria-hidden="true">${ico}</span>
+        <span class="nm">${name}</span>
+        <span class="n">${counts[id]}</span>
+      </button>`).join("");
+
+  $("#chipbar").innerHTML = [["all", "전체", "🗂"], ...CATS.map(c => [c.id, c.name, c.ico])]
+    .map(([id, name, ico]) => `<button class="chip" data-cat="${id}" role="tab" aria-current="${state.cat === id}">
+        <span aria-hidden="true">${ico}</span>${name}<span class="n">${counts[id]}</span>
+      </button>`).join("");
+}
+
+/* events */
+document.addEventListener("click", e => {
+  const favBtn = e.target.closest("[data-fav]");
+  if (favBtn) {
+    const key = favBtn.dataset.fav;
+    if (favs.has(key)) { favs.delete(key); toast("즐겨찾기에서 뺐어요"); }
+    else { favs.add(key); toast("즐겨찾기에 고정했어요 ★"); }
+    saveFavs();
+    render();
+    return;
+  }
+  const catBtn = e.target.closest("[data-cat]");
+  if (catBtn) {
+    state.cat = catBtn.dataset.cat;
+    render();
+    if (window.matchMedia("(max-width:1080px)").matches) {
+      window.scrollTo({ top: $(".hero").offsetTop - 60, behavior: "smooth" });
+    }
+  }
+});
+
+$("#q").addEventListener("input", e => {
+  state.q = e.target.value;
+  document.body.classList.toggle("has-q", e.target.value.length > 0);
+  $("#clearq").classList.toggle("show", e.target.value.length > 0);
+  render();
+});
+$("#clearq").addEventListener("click", () => {
+  $("#q").value = ""; state.q = "";
+  document.body.classList.remove("has-q");
+  $("#clearq").classList.remove("show");
+  $("#q").focus(); render();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement !== $("#q")) { e.preventDefault(); $("#q").focus(); }
+  if (e.key === "Escape" && document.activeElement === $("#q")) {
+    $("#q").value = ""; state.q = "";
+    document.body.classList.remove("has-q");
+    $("#clearq").classList.remove("show");
+    render();
+  }
+});
+
+$("#totalCount").textContent = SITES.length;
+$("#footCount").textContent = SITES.length;
+render();
+</script>
+</body>
+</html>
