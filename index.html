@@ -377,7 +377,7 @@
     .sidebar{display:none}
     .chipbar{display:flex; position:sticky; top:69px; z-index:30;
       background:linear-gradient(180deg, rgba(247,252,254,.96) 65%, rgba(247,252,254,0));
-      padding:8px 2px 12px; margin:-4px -2px 0;}
+      padding:8px 16px 12px 2px; margin:-4px -2px 0;}
     .hero{padding:26px 22px 24px; border-radius:var(--r-md)}
     .topbar-in{padding:12px 18px}
     .brand-sub{display:none}
@@ -702,6 +702,16 @@ document.addEventListener("keydown", e => {
     render();
   }
 });
+
+/* 모바일에서는 검색 안내 문구를 짧게 */
+const qEl = $("#q");
+function syncPlaceholder() {
+  qEl.placeholder = window.matchMedia("(max-width:620px)").matches
+    ? "사이트 이름이나 태그로 찾기"
+    : "사이트 이름이나 태그로 찾아보기 (예: 분수, 학급, AI)";
+}
+syncPlaceholder();
+window.addEventListener("resize", syncPlaceholder);
 
 $("#totalCount").textContent = SITES.length;
 $("#footCount").textContent = SITES.length;
