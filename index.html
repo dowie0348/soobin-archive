@@ -197,6 +197,7 @@
     transition:box-shadow .2s, background .2s;
   }
   #q::placeholder{color:var(--ink-3); font-weight:500}
+  #q::-webkit-search-cancel-button,#q::-webkit-search-decoration{-webkit-appearance:none; appearance:none; display:none}
   #q:focus{background:#fff; box-shadow:0 6px 22px rgba(70,182,228,.22), 0 0 0 1.5px rgba(70,182,228,.45)}
   .keycap{
     position:absolute; right:54px; top:50%; transform:translateY(-50%);
@@ -620,7 +621,9 @@ function render() {
   }
 
   if (searching || state.cat !== "all") {
-    const title = searching ? `“${state.q.trim()}” 검색 결과` : catOf(state.cat).name;
+    const title = searching && state.cat !== "all"
+      ? `${catOf(state.cat).name} · “${state.q.trim()}”`
+      : searching ? `“${state.q.trim()}” 검색 결과` : catOf(state.cat).name;
     const ico = searching ? "🔍" : catOf(state.cat).ico;
     const rest = filtered;
     if (!rest.length && !favList.length) {
