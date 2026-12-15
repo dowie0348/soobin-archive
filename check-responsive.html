@@ -4,20 +4,28 @@
 <meta charset="utf-8" />
 <title>responsive check</title>
 <style>
-  body{margin:0;background:#E9EEF2;font-family:system-ui;display:flex;gap:24px;padding:20px;align-items:flex-start}
-  .frame{background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.15);overflow:hidden}
+  body{margin:0;background:#E9EEF2;font-family:system-ui;display:flex;gap:22px;padding:18px;align-items:flex-start}
+  .frame{background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.15);overflow:hidden;flex:0 0 auto}
   .cap{font-size:12px;font-weight:700;color:#33475b;padding:8px 12px;background:#f6f9fb;border-bottom:1px solid #e2e9ee}
-  iframe{border:0;display:block}
+  iframe{border:0;display:block;height:844px}
 </style>
 </head>
 <body>
   <div class="frame">
     <div class="cap">390 × 844 (모바일)</div>
-    <iframe src="./" width="390" height="844" title="mobile"></iframe>
+    <iframe id="m" src="./" width="390" title="mobile"></iframe>
   </div>
   <div class="frame">
-    <div class="cap">820 × 844 (태블릿)</div>
-    <iframe src="./" width="820" height="844" title="tablet"></iframe>
+    <div class="cap">820 (태블릿)</div>
+    <iframe id="t" src="./" width="820" title="tablet"></iframe>
   </div>
+<script>
+  for (const id of ["m", "t"]) {
+    const f = document.getElementById(id);
+    f.addEventListener("load", () => {
+      try { f.style.height = Math.min(f.contentDocument.documentElement.scrollHeight, 6000) + "px"; } catch (e) {}
+    });
+  }
+</script>
 </body>
 </html>
