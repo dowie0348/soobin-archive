@@ -98,6 +98,19 @@
     color:var(--ink-2); border:1px solid transparent; transition:.18s;
   }
   .ghost-link:hover{background:rgba(255,255,255,.95); border-color:var(--line-2); color:var(--ink)}
+  .ask-link{
+    display:inline-flex; align-items:center; gap:5px;
+    padding:9px 15px 9px 16px; border-radius:999px;
+    font-size:12.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap;
+    color:#fff; background:linear-gradient(180deg,#58C0EA 0%,#2FA3D4 100%);
+    border:1px solid rgba(47,163,212,.45);
+    box-shadow:0 3px 10px rgba(47,163,212,.26), inset 0 1px 0 rgba(255,255,255,.32);
+    transition:transform .18s, box-shadow .18s, filter .18s;
+  }
+  .ask-link:hover{transform:translateY(-1px); box-shadow:0 7px 18px rgba(47,163,212,.34); filter:brightness(1.04)}
+  .ask-link:active{transform:translateY(0)}
+  .ask-link .arw{transition:transform .18s}
+  .ask-link:hover .arw{transform:translate(2px,-2px)}
 
   /* ── layout ────────────────────────────────────────────── */
   .shell{
@@ -361,6 +374,8 @@
   .foot .sep{opacity:.4}
   .foot a{font-weight:700; color:var(--ink-2); border-bottom:1px solid var(--line-2); padding-bottom:1px}
   .foot a:hover{color:var(--sky-600); border-color:var(--sky-400)}
+  .foot a.foot-ask{color:var(--sky-600); font-weight:800; border-bottom-color:rgba(70,182,228,.45)}
+  .foot a.foot-ask:hover{color:var(--sky-600); border-color:var(--sky-500)}
 
   /* toast for favorites */
   .toast{
@@ -402,7 +417,11 @@
     .clearq.show{display:grid}
     .count-pill{font-size:11.5px; padding:7px 11px}
     .ghost-link{display:none}
+    .ask-link{padding:7px 12px 7px 13px; font-size:11.5px}
     .sec-head h2{font-size:14px}
+  }
+  @media (max-width:500px){
+    .count-pill{display:none}
   }
 </style>
 </head>
@@ -419,6 +438,7 @@
     </a>
     <div class="topbar-right">
       <span class="count-pill"><span class="dot"></span>모은 사이트 <b id="totalCount">26</b></span>
+      <a class="ask-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfJXQk0-I6-kuq_104EHjoTUy-5isEivmODLKaPpIxZB0fK4g/viewform" target="_blank" rel="noopener">연수·협업 문의 <span class="arw" aria-hidden="true">↗</span></a>
       <a class="ghost-link" href="https://github.com/dowie0348" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </div>
@@ -456,6 +476,8 @@
       <span><b>김수빈</b> · 목포청호초등학교 3학년</span>
       <span class="sep">·</span>
       <span>총 <b id="footCount">26</b>개 사이트</span>
+      <span class="sep">·</span>
+      <a class="foot-ask" href="https://docs.google.com/forms/d/e/1FAIpQLSfJXQk0-I6-kuq_104EHjoTUy-5isEivmODLKaPpIxZB0fK4g/viewform" target="_blank" rel="noopener">연수·협업 문의 ↗</a>
       <span class="sep">·</span>
       <a href="https://github.com/dowie0348" target="_blank" rel="noopener">github.com/dowie0348 ↗</a>
       <span class="sep">·</span>
